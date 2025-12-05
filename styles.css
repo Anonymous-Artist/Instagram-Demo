@@ -1,0 +1,252 @@
+/* styles.css - non-branded, modern clean login UI */
+:root {
+    --bg: #05060a;
+    --card: #0e1620;
+    --muted: #9aa5af;
+    --accent: #3b82f6;
+    --accent2: #60a5fa;
+    --white: #e6eef6;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    background: linear-gradient(180deg, #030612 0%, #071627 100%);
+    color: var(--white);
+}
+
+.page {
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+    gap: 30px
+}
+
+.visual {
+    flex: 1;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px
+}
+
+.collage {
+    width: 560px;
+    height: 360px;
+    position: relative;
+    filter: drop-shadow(0 18px 40px rgba(2, 6, 23, 0.9))
+}
+
+.card {
+    position: absolute;
+    border-radius: 18px;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(255, 255, 255, 0.03)
+}
+
+.c1 {
+    left: 0;
+    top: 28px;
+    width: 190px;
+    height: 300px;
+    background-image: url('https://picsum.photos/seed/1/600/900');
+    transform: rotate(-8deg)
+}
+
+.c2 {
+    left: 140px;
+    top: 0;
+    width: 300px;
+    height: 360px;
+    background-image: url('https://picsum.photos/seed/2/800/1000');
+    transform: rotate(2deg)
+}
+
+.c3 {
+    left: 380px;
+    top: 34px;
+    width: 200px;
+    height: 280px;
+    background-image: url('https://picsum.photos/seed/3/500/800');
+    transform: rotate(10deg)
+}
+
+.tagline {
+    margin-top: 22px;
+    text-align: left
+}
+
+.tagline h3 {
+    margin: 0;
+    font-size: 20px
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px
+}
+
+.auth {
+    flex: 0.6;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.auth-card {
+    width: 360px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.8)
+}
+
+.brand {
+    font-family: "Segoe Script", cursive;
+    font-size: 26px;
+    margin-bottom: 8px
+}
+
+.alert {
+    background: #ffdddd;
+    color: #b00000;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 12px
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--white);
+    margin-bottom: 8px;
+    outline: none;
+    font-size: 14px
+}
+
+.pw-row {
+    display: flex;
+    gap: 8px
+}
+
+.pw-row input {
+    flex: 1
+}
+
+#showPass {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer
+}
+
+.row.small {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--muted)
+}
+
+.primary {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: #031022;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px
+}
+
+.primary:disabled {
+    opacity: 0.65;
+    cursor: progress
+}
+
+.or {
+    text-align: center;
+    color: var(--muted);
+    margin: 10px 0
+}
+
+.alt {
+    text-align: center;
+    margin-top: 6px
+}
+
+.link {
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    cursor: pointer;
+    padding: 6px 10px
+}
+
+.ethical {
+    font-size: 12px;
+    color: #f7b3b3;
+    margin-top: 12px;
+    text-align: center
+}
+
+/* flash animation on preset */
+.flash {
+    animation: flashit 0.45s
+}
+
+@keyframes flashit {
+    0% {
+        transform: scale(1)
+    }
+
+    50% {
+        transform: scale(0.98)
+    }
+
+    100% {
+        transform: scale(1)
+    }
+}
+
+/* small responsive */
+@media (max-width:980px) {
+    .page {
+        flex-direction: column;
+        padding: 16px
+    }
+
+    .visual {
+        order: 2
+    }
+
+    .auth {
+        order: 1;
+        width: 100%
+    }
+
+    .collage {
+        width: 100%;
+        height: 220px
+    }
+}
